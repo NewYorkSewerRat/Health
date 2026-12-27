@@ -7,7 +7,11 @@
 <title>Ahmad's Health</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet"/>
+<script>/* iPhone home screen app: iOS blurs a band just under the status bar, so everything starts a little lower */
+try{if((parent!==window?parent:window).navigator.standalone)document.documentElement.style.setProperty('--lift','26px');}catch(e){}</script>
 <style>
+:root{--lift:0px;--st:calc(env(safe-area-inset-top) + var(--lift))}
+
 /* Aurora Night: #0B1033 #3B1E8A #2E8BC0 #4FF0B4 #0B1033 */
 :root{color-scheme:dark;--night:#0B1033;--violet:#3B1E8A;--blue:#2E8BC0;--mint:#4FF0B4;--ice:#e9f4ff;--soft:#b7c3ee;--hair:rgba(183,195,238,.2);--sheet:#141a4c;--pad:20px;--bar:0px;--hero:660px;--num:'Anybody',system-ui,sans-serif;--type:'Hanken Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +25,7 @@ button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:trans
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
 h1,h2,.day b,.read b,.big,.gr{font-family:var(--num)}
 
-.top{position:relative;z-index:3;max-width:1120px;display:flex;align-items:center;gap:2px;padding-top:calc(env(safe-area-inset-top) + 14px);padding-right:10px}
+.top{position:relative;z-index:3;max-width:1120px;display:flex;align-items:center;gap:2px;padding-top:calc(var(--st) + 14px);padding-right:10px}
 .top h1{font-size:23px;line-height:1.1;font-weight:800;font-stretch:112%;letter-spacing:-.02em;margin-right:auto}
 .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
 #sync{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 6px;font-size:14px;font-weight:600}
@@ -29,11 +33,11 @@ h1,h2,.day b,.read b,.big,.gr{font-family:var(--num)}
 #sync.ok span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 
 /* the lake at night, and you standing on it */
-#hero{position:relative;height:var(--hero);margin-top:calc(-58px - env(safe-area-inset-top));overflow:hidden;user-select:none;-webkit-user-select:none}
+#hero{position:relative;height:var(--hero);margin-top:calc(-58px - var(--st));overflow:hidden;user-select:none;-webkit-user-select:none}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hero.still #scene{display:none}#hero.still{background:url(img/still.webp) 50% 0/auto 100% no-repeat}
 #turn{position:absolute;left:50%;width:210px;margin-left:-105px;top:150px;bottom:74px;touch-action:pan-y;cursor:grab;border-radius:40px}
-.day{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 66px);display:flex;justify-content:center;align-items:center;gap:4px}
+.day{position:absolute;left:0;right:0;top:calc(var(--st) + 66px);display:flex;justify-content:center;align-items:center;gap:4px}
 .day label{position:relative;text-align:center;min-width:190px;cursor:pointer}
 .day b{display:block;font-size:40px;line-height:1;font-weight:850;font-stretch:125%;letter-spacing:-.035em;white-space:nowrap}
 .day small{display:block;font-size:15px;font-weight:600;color:var(--ice);margin-top:6px}
@@ -55,7 +59,7 @@ h1,h2,.day b,.read b,.big,.gr{font-family:var(--num)}
 .key i{width:74px;height:5px;border-radius:3px;background:linear-gradient(90deg,#4FF0B4,#3aa6d8,#7a4df0)}
 
 .tabs{position:sticky;top:0;z-index:20}
-.tabs.stuck{padding-top:env(safe-area-inset-top);background:rgba(20,22,78,.76);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 1px 0 var(--hair)}
+.tabs.stuck{padding-top:var(--st);background:rgba(20,22,78,.76);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 1px 0 var(--hair)}
 .tabs .wrap{display:flex;justify-content:space-between;max-width:560px}
 .tab{position:relative;min-height:54px;font-size:18px;font-weight:700;letter-spacing:-.015em;color:var(--soft)}
 .tab[aria-selected=true]{color:#fff}
@@ -129,7 +133,7 @@ textarea.field{min-height:84px;line-height:1.45;resize:vertical;display:block}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .toast{position:fixed;z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:6px 20px;min-height:48px;align-items:center;gap:14px;border-radius:26px;background:var(--ice);color:#10174a;font-weight:700;line-height:1.3;box-shadow:0 12px 34px rgba(5,8,30,.5);border:0;margin:0;inset:auto auto calc(20px + var(--bar) + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%)}
 .toast:popover-open{display:flex}.toast button{min-height:44px;padding:0 6px;font-weight:800;color:#3B1E8A;text-decoration:underline;text-underline-offset:3px}
-#hero.still .key{display:none}.toast.high{inset:calc(env(safe-area-inset-top) + 16px) auto auto 50%}
+#hero.still .key{display:none}.toast.high{inset:calc(var(--st) + 16px) auto auto 50%}
 @media(min-width:760px){:root{--pad:36px}.gears{grid-template-columns:repeat(4,1fr)}.read{width:150px}.read b{font-size:40px}.read b.word{font-size:26px}.day b{font-size:52px}}
 
 .wk .nolog{display:flex;align-items:center;gap:16px;min-height:72px}
@@ -509,7 +513,7 @@ $('import-input').onchange=async function(){
   if(nw.length){state.weights=state.weights.concat(nw);if(queue.indexOf('weights')<0)queue.push('weights');}
   keep();hide('sheet');render();flush();toast(n||nw.length?'Brought back '+n+(n===1?' day':' days')+(nw.length?' and '+nw.length+(nw.length===1?' weigh-in':' weigh-ins'):''):'Everything in that file is already here');
 };
-function fitBar(){var n=0;try{if(parent!==window&&parent.healthUnderBar&&parent.glassBar)n=parent.glassBar();}catch(e){}document.documentElement.style.setProperty('--bar',n+'px');document.documentElement.style.setProperty('--hero',Math.max(600,Math.min(740,innerHeight*.76))+'px');}
+function fitBar(){var n=0;try{if(parent!==window&&parent.healthUnderBar&&parent.glassBar)n=parent.glassBar();}catch(e){}document.documentElement.style.setProperty('--bar',n+'px');document.documentElement.style.setProperty('--hero','calc('+Math.max(600,Math.min(740,innerHeight*.76))+'px + var(--st))');}
 fitBar();addEventListener('resize',fitBar);
 new IntersectionObserver(function(x){$('tabs').classList.toggle('stuck',x[0].intersectionRatio<1&&x[0].boundingClientRect.top<2);},{threshold:[1],rootMargin:'-1px 0px 9999px 0px'}).observe($('tabs'));
 addEventListener('online',function(){load();});
@@ -634,7 +638,7 @@ void main(){soft=0.;c=vec4(0.);gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;flo
   }
   var W=0,Hh=0,dpr=1,inView=true,raf=0,t0=performance.now(),last=0,face=.32,spin=0,drag=null,touched=-1e9;
   var now6=new Float32Array(18),want=new Float32Array(18),K=new Float32Array(6),bt=-1,b0=0,pend=0,swing=null,cap=2,avg=16,seen=0;
-  function size(){W=hero.clientWidth;Hh=hero.clientHeight;dpr=Math.min(cap,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);kick();}
+  var headroom=150;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){size();});function size(){var dy=hero.querySelector('.day');headroom=dy?dy.offsetTop+dy.offsetHeight+24:150;W=hero.clientWidth;Hh=hero.clientHeight;dpr=Math.min(cap,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);kick();}
   function awake(){try{if(window.frameElement&&!frameElement.classList.contains('active'))return false;}catch(e){}return !document.hidden&&inView&&!document.querySelector('dialog[open]');}
   function use(P,i,t,n){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(P.U[n],i);}
   function draw(now){
@@ -647,7 +651,7 @@ void main(){soft=0.;c=vec4(0.);gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;flo
     if(!drag){face+=spin*dt;spin*=Math.exp(-dt*2.6);} // it keeps the momentum of your finger, then settles
     var busy=false,sum=[0,0,0],i;for(i=0;i<18;i++){var g=want[i]-now6[i];now6[i]+=still?g:g*(1-Math.exp(-dt*3));if(Math.abs(g)>.004)busy=true;sum[i%3]+=now6[i];}
     var mx=Math.max(sum[0],sum[1],sum[2],.001),glow=Math.min(1,mx*.55)+sg*.45,yaw=face+(still?0:Math.sin(T*.35)*.16);
-    var yh=Hh*.605,hp=Math.min(Hh*.635,W*1.12),eye=(Hh*.845-yh)/hp,es=Math.max(W/1700,(Hh-yh)/(1360*(1-.655)));
+    var yh=Hh*.605,hp=Math.min(Hh*.635,W*1.12,(Hh*.845-headroom)/1.005),eye=(Hh*.845-yh)/hp,es=Math.max(W/1700,(Hh-yh)/(1360*(1-.655)));
     gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(none);
     gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,AW,AH);gl.useProgram(A.p);gl.uniform1f(A.U.T,T);gl.uniform1f(A.U.sg,sg);gl.uniform1f(A.U.A,Math.max(.95,W/yh));gl.drawArrays(gl.TRIANGLES,0,3);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT);
